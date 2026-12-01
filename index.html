@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consulta Logística de Feria - 14 Stands (Solo Lectura)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef6ff',
+                            100: '#d9eaff',
+                            500: '#2563eb',
+                            600: '#1d4ed8',
+                            700: '#1e40af',
+                            900: '#1e3a8a',
+                        },
+                        slate: {
+                            850: '#172033',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        /* Estilos de impresión optimizados */
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            body {
+                background-color: #ffffff !important;
+                font-size: 11px;
+            }
+            .print-container {
+                box-shadow: none !important;
+                border: none !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                width: 100% !important;
+                max-width: 100% !important;
+            }
+            table {
+                font-size: 10px !important;
+            }
+        }
+        /* Scrollbar sutil para matrices grandes */
+        .custom-scrollbar::-webkit-scrollbar {
+            height: 8px;
+            width: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-brand-500 selection:text-white">
+
+    <!-- Header Corporativo (Modo Consulta) -->
+    <header class="bg-gradient-to-r from-slate-900 via-brand-900 to-slate-900 text-white shadow-lg no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+                <div class="bg-brand-500/20 border border-brand-400/30 p-3 rounded-xl">
+                    <svg class="w-7 h-7 text-brand-100" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex flex-wrap items-center gap-2 mb-1">
+                        <span class="inline-block text-xs font-semibold uppercase tracking-wider text-brand-100 bg-brand-600/40 px-2.5 py-0.5 rounded-full">
+                            Logística de Eventos • 14 Stands
+                        </span>
+                        <span class="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-emerald-300 bg-emerald-950/60 border border-emerald-500/30 px-2.5 py-0.5 rounded-full">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                            Programación Oficial
+                        </span>
+                    </div>
+                    <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Guía de Rotaciones y Recorridos de Feria</h1>
+                </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5">
+                <button onclick="openStandsModal()" class="inline-flex items-center gap-2 bg-brand-600 hover:bg-brand-500 text-white border border-brand-400/30 px-4 py-2.5 rounded-xl text-sm font-semibold transition shadow-md cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path>
+                    </svg>
+                    Nombres de Stands
+                </button>
+                <button onclick="window.print()" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2.5 rounded-xl text-sm font-semibold transition shadow-md cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+                    </svg>
+                    Imprimir / Guardar PDF
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Modal para editar nombres de los 14 Stands -->
+    <div id="stands-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden">
+            <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
+                <div>
+                    <h3 class="text-base font-bold">Personalizar Nombres de los 14 Stands</h3>
+                    <p class="text-xs text-slate-300">Asigna el nombre o temática de cada stand. Se actualizará en toda la guía.</p>
+                </div>
+                <button onclick="closeStandsModal()" class="text-slate-400 hover:text-white p-1 cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <div id="stands-inputs-grid" class="p-6 overflow-y-auto custom-scrollbar grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <!-- Inputs generados dinámicamente -->
+            </div>
+            <div class="bg-slate-50 px-6 py-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                <button onclick="resetStandNames()" class="text-xs font-semibold text-slate-600 hover:text-slate-900 px-3 py-2 rounded-xl border border-slate-300 bg-white cursor-pointer">
+                    Restaurar por defecto
+                </button>
+                <div class="flex items-center gap-2">
+                    <button onclick="closeStandsModal()" class="text-xs font-semibold text-slate-600 hover:text-slate-900 px-4 py-2 rounded-xl cursor-pointer">
+                        Cancelar
+                    </button>
+                    <button onclick="saveStandNames()" class="bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold px-5 py-2.5 rounded-xl shadow-sm transition cursor-pointer">
+                        Guardar Nombres
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 print-container">
+
+        <!-- Encabezado visible solo al imprimir -->
+        <div class="hidden print:block mb-6 border-b-2 border-slate-800 pb-4">
+            <h1 class="text-2xl font-bold text-slate-900">Plan Oficial de Logística y Rotaciones - Feria (14 Stands)</h1>
+            <p id="print-subtitle" class="text-sm text-slate-600 mt-1"></p>
+        </div>
+
+        <!-- Barra de Resumen Horario Rápido -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print">
+            <div id="kpi-inline-summary" class="text-xs text-slate-600 font-medium"></div>
+            <span id="total-feria-span" class="text-xs font-bold text-brand-700 bg-brand-50 border border-brand-200 px-3 py-1 rounded-full self-start sm:self-center"></span>
+        </div>
+
+        <!-- Barra de Navegación por Pestañas (Solo Consulta) -->
+        <nav class="flex flex-wrap gap-2 mb-6 no-print" role="tablist">
+            <button onclick="switchTab('tab-search')" id="btn-tab-search" class="tab-btn active px-4 py-2.5 rounded-xl text-sm font-semibold transition flex items-center gap-2 bg-brand-600 text-white shadow-sm cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                </svg>
+                <span>1. Mi Recorrido Individual</span>
+            </button>
+            <button onclick="switchTab('tab-apprentices')" id="btn-tab-apprentices" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition flex items-center gap-2 bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 cursor-pointer">
+                <span>2. Grupos + Acople Express</span>
+                <span id="badge-apprentices" class="text-xs bg-slate-100 text-slate-700 px-2 py-0.5 rounded-full">0</span>
+            </button>
+            <button onclick="switchTab('tab-instructors')" id="btn-tab-instructors" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition flex items-center gap-2 bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 cursor-pointer">
+                <span>3. Parejas de Instructores</span>
+                <span id="badge-instructors" class="text-xs bg-slate-100 text-slate-700 px-2 py-0.5 rounded-full">0</span>
+            </button>
+            <button onclick="switchTab('tab-matrix')" id="btn-tab-matrix" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition flex items-center gap-2 bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 cursor-pointer">
+                <span>4. Matriz Cronológica (14 Rondas)</span>
+                <span id="badge-short" class="text-xs bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full">9:15 - 10:30</span>
+            </button>
+            <button onclick="switchTab('tab-stands-dir')" id="btn-tab-stands-dir" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition flex items-center gap-2 bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 cursor-pointer">
+                <span>5. Directorio de Stands</span>
+                <span class="text-xs bg-brand-50 text-brand-700 px-2 py-0.5 rounded-full">14</span>
+            </button>
+        </nav>
+
+        <!-- PESTAÑA 1: BUSCADOR INDIVIDUAL DE RECORRIDO (VISTA PRINCIPAL) -->
+        <section id="tab-search" class="tab-content space-y-6">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                <div class="max-w-2xl mx-auto text-center mb-6">
+                    <span class="inline-block text-xs font-bold uppercase tracking-wider text-brand-700 bg-brand-50 border border-brand-200 px-3 py-1 rounded-full mb-2">
+                        Consulta Personalizada
+                    </span>
+                    <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Consulta tu Recorrido en la Feria</h2>
+                    <p class="text-sm text-slate-500 mt-1">
+                        Escribe tu nombre o selecciónalo en la lista para conocer tu pareja o grupo, tus compañeros y el orden exacto de stands y horarios.
+                    </p>
+                </div>
+
+                <!-- Caja de Búsqueda -->
+                <div class="max-w-xl mx-auto relative mb-6 no-print">
+                    <div class="relative flex items-center">
+                        <svg class="w-5 h-5 text-slate-400 absolute left-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                        <input type="text" id="individual-search-input" list="all-participants-datalist"
+                            oninput="renderIndividualLookup()"
+                            placeholder="Escribe tu nombre o apellido..."
+                            class="w-full pl-12 pr-10 py-3.5 bg-slate-50 border-2 border-slate-200 rounded-2xl text-slate-900 font-semibold text-sm focus:outline-none focus:border-brand-600 focus:bg-white transition shadow-2xs">
+                        <button onclick="clearIndividualSearch()" id="btn-clear-search" class="hidden absolute right-3.5 text-slate-400 hover:text-slate-700 p-1 cursor-pointer" title="Limpiar búsqueda">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <datalist id="all-participants-datalist"></datalist>
+
+                    <!-- Sugerencias rápidas / chips -->
+                    <div id="search-quick-matches" class="mt-3 flex flex-wrap justify-center gap-1.5"></div>
+                </div>
+
+                <!-- Contenedor del Resultado Individual -->
+                <div id="individual-result-container" class="max-w-4xl mx-auto"></div>
+            </div>
+        </section>
+
+        <!-- PESTAÑA 2: GRUPOS DE APRENDICES + INTEGRACIÓN EXPRESS -->
+        <section id="tab-apprentices" class="tab-content hidden space-y-6">
+            <div id="express-window-banner" class="bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200 rounded-2xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="flex items-start gap-3.5">
+                    <div class="bg-amber-500 text-white p-2.5 rounded-xl shrink-0 mt-0.5">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-bold text-amber-950" id="express-banner-title">Integración Temporal de Invitados Express (9:15 a 10:30)</h3>
+                        <p class="text-xs text-amber-900/80 mt-1" id="express-banner-desc"></p>
+                    </div>
+                </div>
+                <div id="express-rounds-pill" class="bg-white border border-amber-300 text-amber-900 text-xs font-bold px-3.5 py-2 rounded-xl shrink-0"></div>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5 pb-4 border-b border-slate-100">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-900">Grupos de Aprendices y Acoples Temporales</h3>
+                        <p id="apprentices-subtitle" class="text-sm text-slate-500"></p>
+                    </div>
+                    <div class="flex items-center gap-3 text-xs">
+                        <span class="flex items-center gap-1.5 font-medium text-emerald-800"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Aprendices Base</span>
+                        <span class="flex items-center gap-1.5 font-medium text-amber-800"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> Express (09:15-10:30)</span>
+                    </div>
+                </div>
+
+                <div id="apprentice-groups-cards" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+            </div>
+        </section>
+
+        <!-- PESTAÑA 3: PAREJAS DE INSTRUCTORES (SOLO LECTURA) -->
+        <section id="tab-instructors" class="tab-content hidden space-y-6">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5 pb-4 border-b border-slate-100">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-900">Parejas de Instructores Conformadas</h3>
+                        <p id="instructors-subtitle" class="text-sm text-slate-500"></p>
+                    </div>
+                    <div class="bg-indigo-50 text-indigo-800 text-xs font-semibold px-3.5 py-2 rounded-xl border border-indigo-100">
+                        Rotación sincronizada • 14 Stands
+                    </div>
+                </div>
+
+                <div id="instructor-pairs-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+            </div>
+        </section>
+
+        <!-- PESTAÑA 4: MATRIZ CRONOLÓGICA DE ROTACIÓN -->
+        <section id="tab-matrix" class="tab-content hidden space-y-6">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-900">Matriz Cronológica Ronda por Ronda (14 Stands)</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">
+                            Las filas resaltadas en <span class="bg-amber-100 text-amber-900 font-semibold px-1.5 py-0.5 rounded">ámbar</span> indican las rondas donde los Invitados Express están acoplados dentro de los grupos de aprendices.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 no-print">
+                        <button onclick="setMatrixMode('apprentices')" id="btn-matrix-app" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white transition cursor-pointer">
+                            Por Grupos (+Express)
+                        </button>
+                        <button onclick="setMatrixMode('instructors')" id="btn-matrix-inst" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
+                            Por Parejas Instructores
+                        </button>
+                        <button onclick="setMatrixMode('stands')" id="btn-matrix-stands" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
+                            Por Stand (1 al 14)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Matriz Grupos de Aprendices -->
+                <div id="matrix-apprentices-wrapper" class="overflow-x-auto custom-scrollbar border border-slate-200 rounded-xl">
+                    <table class="min-w-full divide-y divide-slate-200 text-left text-xs" id="table-apprentices"></table>
+                </div>
+
+                <!-- Matriz Parejas de Instructores -->
+                <div id="matrix-instructors-wrapper" class="hidden overflow-x-auto custom-scrollbar border border-slate-200 rounded-xl">
+                    <table class="min-w-full divide-y divide-slate-200 text-left text-xs" id="table-instructors"></table>
+                </div>
+
+                <!-- Matriz Por Stand (1 al 14) -->
+                <div id="matrix-stands-wrapper" class="hidden overflow-x-auto custom-scrollbar border border-slate-200 rounded-xl">
+                    <table class="min-w-full divide-y divide-slate-200 text-left text-xs" id="table-stands"></table>
+                </div>
+            </div>
+        </section>
+
+        <!-- PESTAÑA 5: DIRECTORIO DE LOS 14 STANDS -->
+        <section id="tab-stands-dir" class="tab-content hidden space-y-6">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5 pb-4 border-b border-slate-100">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-900">Directorio Oficial de los 14 Stands</h3>
+                        <p class="text-sm text-slate-500">Consulta el nombre asignado a cada stand y quiénes inician en él en la Ronda 1.</p>
+                    </div>
+                    <button onclick="openStandsModal()" class="no-print self-start md:self-center inline-flex items-center gap-2 bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition cursor-pointer">
+                        Editar Nombres de Stands
+                    </button>
+                </div>
+                <div id="stands-directory-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        const TOTAL_STANDS = 14;
+
+        const DEFAULT_STAND_NAMES = {
+            1: "Stand 01 - Tentación Global",
+            2: "Stand 02 - Creative Earrings",
+            3: "Stand 03 - La Catrina Gourmet",
+            4: "Stand 04 - Mordisquitos Snack",
+            5: "Stand 05 - Aurora Beauty",
+            6: "Stand 06 - Imperio de Licores",
+            7: "Stand 07 - Kalem Spa",
+            8: "Stand 08 - BLUMÍA",
+            9: "Stand 09 - K-New",
+            10: "Stand 10 - Camino del Progreso BIC",
+            11: "Stand 11 - Eterna Primavera S.A.S",
+            12: "Stand 12 - Talent Up S.A.S",
+            13: "Stand 13 - Beauty Essence",
+            14: "Stand 14 - K-New Dos"
+        };
+
+        // Datos oficiales fijados
+        const OFFICIAL_DATA = {
+            startTime: "08:15",
+            expoDuration: 10,
+            transDuration: 5,
+            expressStart: "09:15",
+            expressEnd: "10:30",
+            standNames: { ...DEFAULT_STAND_NAMES },
+            instructorPairs: [
+                { id: 1, label: "Pareja 01", members: ["DIEGO PEREZ", "YAKELINE CALDERON"], startStand: 1 },
+                { id: 2, label: "Pareja 02", members: ["DIEGO", "CARDONA"], startStand: 3 },
+                { id: 3, label: "Pareja 03", members: ["ANDREA", "MARTINEZ"], startStand: 6 },
+                { id: 4, label: "Pareja 04", members: ["MERCEDES SALAZAR", "SOFIA FUQUENE"], startStand: 9 },
+                { id: 5, label: "Pareja 05", members: ["FERNEY GUEVARA", "ELISABETH CASTILLO"], startStand: 12 }
+            ],
+            apprentices: [
+                "AGUILAR MONTAÑO SEBASTIAN ALEJANDRO",
+                "ANGARITA VILLAMIZAR CAMILA ANDREA",
+                "AREVALO ESTUPIÑAN LIZETH VALENTINA",
+                "CIFUENTES MARTINEZ ESTEFANY CAMILA",
+                "CUDRIZ GARCIA LAURA VALENTINA",
+                "DUARTE ROJAS KAREN JULIANA",
+                "ENRIQUEZ DOMINGUEZ DAVID ALBERTO",
+                "ESPEJO TORRES MAYCOL ESNEYDER",
+                "GALVIS GOMEZ ADRIANA CAMILA",
+                "GARZON ROJAS SARA SOFA",
+                "GOMEZ BELTRAN MAYRA ALEJANDRA",
+                "HERNANDEZ BERMUDEZ LAURA LIZETH",
+                "IBAÑEZ HERRERA SARA SOFIA",
+                "JIMÉNEZ FONSECA YARLEDIS",
+                "LOPEZ CUELLAR SARAY STEFANNY",
+                "MONTERO ROMERO SARA CAMILA",
+                "MORA VEGA KAROL XIMENA",
+                "MUÑOZ OVALLE SARA SOFIA",
+                "PARRA LIZETH JUBELY",
+                "PAZ GUTIERREZ DIANA MARIA",
+                "PEREZ CAMPOS EDWIN FELIPE",
+                "PULGARIN MEDINA JUSTYN ALINA",
+                "RAMIREZ CASTILLO EVELING XIMENA",
+                "REAL PEDRAZA MARIA FERNANDA",
+                "SANCHEZ CARVAJAL LAURA CATALINA",
+                "SILVA RODRIGUEZ RYAN DUBAN",
+                "SORACA TURIZO ISABELLA",
+                "SUAREZ GONZALEZ LAURA VALENTINA",
+                "JUEZ TIGUAQUE NICOLL LISETH",
+                "Ruddy Lucia Rodriguez Suarez"
+            ],
+            shortGuests: [
+                "BÁEZ GUTIÉRREZ CAMILA ANDREA",
+                "BASABE SOTO SANDRA MILENA",
+                "BELTRÁN GONZÁLEZ SARA SOFIA",
+                "CAGUA DÍAZ WENDY LIZETH",
+                "CARDONA CONDE KERLY GIMENA",
+                "CARO ARAGÓN NELSY DAYANA",
+                "CASTILLO ÁVILA LISETH ANDREA",
+                "CORTES YEIMY DANIELA",
+                "COTERO BORDA JINETH YANSURI",
+                "GUTIÉRREZ PEÑA LAURA ALEJANDRA",
+                "HERNÁNDEZ FERNÁNDEZ MELISSA ANDREA",
+                "MAYORGA ARIAS JONATHAN CAMILO",
+                "MÉNDEZ MORALES LAURA TATIANA",
+                "MUNIVE SARÁ AYLIN NOELIA",
+                "PÉREZ HECTOR ADRIAN",
+                "QUINTERO GÓMEZ ALISSON JULIETH",
+                "RENDÓN CARDONA JUAN FELIPE",
+                "RICO CARO SHARON ALEJANDRA",
+                "RODRÍGUEZ GONZÁLEZ ANGÉLICA LORENA",
+                "ROJAS MEDINA ANDRÉS FERNANDO",
+                "SANCHEZ BENITEZ YAISY MARIELA",
+                "SOLER CASTILLO SARA VALENTINA",
+                "SUÁREZ SUÁREZ LISSETH DANIELA",
+                "TORRES JIMÉNEZ JEIMMY ALEJANDRA",
+                "TRIANA VASQUEZ JOSE ANDRÉS"
+            ]
+        };
+
+        let currentScheduleData = null;
+
+        function getStandTitle(standNum) {
+            return OFFICIAL_DATA.standNames[standNum] || `Stand ${standNum}`;
+        }
+
+        function getStandShortName(standNum) {
+            const full = getStandTitle(standNum);
+            const prefix = `Stand ${String(standNum).padStart(2, '0')} - `;
+            const altPrefix = `Stand ${standNum} - `;
+            if (full.startsWith(prefix)) return full.slice(prefix.length);
+            if (full.startsWith(altPrefix)) return full.slice(altPrefix.length);
+            return full;
+        }
+
+        function loadSavedStandNames() {
+            try {
+                const raw = localStorage.getItem('feria_14_stand_names');
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    for (let s = 1; s <= TOTAL_STANDS; s++) {
+                        if (parsed[s] && String(parsed[s]).trim()) {
+                            OFFICIAL_DATA.standNames[s] = String(parsed[s]).trim();
+                        }
+                    }
+                }
+            } catch (e) {}
+        }
+
+        function openStandsModal() {
+            const grid = document.getElementById('stands-inputs-grid');
+            let html = '';
+            for (let s = 1; s <= TOTAL_STANDS; s++) {
+                html += `
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                        <label for="stand-name-input-${s}" class="block text-[11px] font-bold uppercase tracking-wider text-brand-700 mb-1">
+                            Stand ${String(s).padStart(2, '0')}
+                        </label>
+                        <input type="text" id="stand-name-input-${s}" value="${getStandTitle(s).replace(/"/g, '&quot;')}"
+                            class="w-full px-3 py-2 text-xs font-semibold bg-white border border-slate-300 rounded-lg text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    </div>
+                `;
+            }
+            grid.innerHTML = html;
+            document.getElementById('stands-modal').classList.remove('hidden');
+        }
+
+        function closeStandsModal() {
+            document.getElementById('stands-modal').classList.add('hidden');
+        }
+
+        function saveStandNames() {
+            for (let s = 1; s <= TOTAL_STANDS; s++) {
+                const val = document.getElementById(`stand-name-input-${s}`)?.value.trim();
+                OFFICIAL_DATA.standNames[s] = val || `Stand ${s}`;
+            }
+            try {
+                localStorage.setItem('feria_14_stand_names', JSON.stringify(OFFICIAL_DATA.standNames));
+            } catch (e) {}
+            closeStandsModal();
+            renderAll();
+        }
+
+        function resetStandNames() {
+            OFFICIAL_DATA.standNames = { ...DEFAULT_STAND_NAMES };
+            try {
+                localStorage.removeItem('feria_14_stand_names');
+            } catch (e) {}
+            openStandsModal();
+            renderAll();
+        }
+
+        function formatTime(totalMinutes) {
+            const hrs = Math.floor(totalMinutes / 60) % 24;
+            const mins = totalMinutes % 60;
+            return `${hrs}:${String(mins).padStart(2, '0')}`;
+        }
+
+        function parseTimeToMinutes(timeStr) {
+            const [h, m] = timeStr.split(':').map(Number);
+            return (h * 60) + m;
+        }
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(tabId).classList.remove('hidden');
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.className = 'tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition flex items-center gap-2 bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 cursor-pointer';
+            });
+
+            const activeBtn = document.getElementById(`btn-${tabId}`);
+            if (activeBtn) {
+                activeBtn.className = 'tab-btn active px-4 py-2.5 rounded-xl text-sm font-semibold transition flex items-center gap-2 bg-brand-600 text-white shadow-sm cursor-pointer';
+            }
+
+            if (tabId === 'tab-search') {
+                setTimeout(() => document.getElementById('individual-search-input')?.focus(), 50);
+            }
+        }
+
+        function setMatrixMode(mode) {
+            const appWrap = document.getElementById('matrix-apprentices-wrapper');
+            const instWrap = document.getElementById('matrix-instructors-wrapper');
+            const standsWrap = document.getElementById('matrix-stands-wrapper');
+            const btnApp = document.getElementById('btn-matrix-app');
+            const btnInst = document.getElementById('btn-matrix-inst');
+            const btnStands = document.getElementById('btn-matrix-stands');
+
+            appWrap.classList.add('hidden');
+            instWrap.classList.add('hidden');
+            standsWrap.classList.add('hidden');
+
+            const inactiveClass = 'px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer';
+            btnApp.className = inactiveClass;
+            btnInst.className = inactiveClass;
+            btnStands.className = inactiveClass;
+
+            if (mode === 'apprentices') {
+                appWrap.classList.remove('hidden');
+                btnApp.className = 'px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white transition cursor-pointer';
+            } else if (mode === 'instructors') {
+                instWrap.classList.remove('hidden');
+                btnInst.className = 'px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white transition cursor-pointer';
+            } else {
+                standsWrap.classList.remove('hidden');
+                btnStands.className = 'px-3.5 py-2 rounded-xl text-xs font-bold bg-brand-600 text-white transition cursor-pointer';
+            }
+        }
+
+        function buildOfficialSchedule() {
+            const { startTime, expoDuration, transDuration, expressStart, expressEnd } = OFFICIAL_DATA;
+            const roundDuration = expoDuration + transDuration;
+            const startMinutes = parseTimeToMinutes(startTime);
+            const endMinutes = startMinutes + (TOTAL_STANDS * roundDuration);
+            const expressStartMin = parseTimeToMinutes(expressStart);
+            const expressEndMin = parseTimeToMinutes(expressEnd);
+
+            // 1. Rutas de parejas de instructores
+            const instructorPairs = OFFICIAL_DATA.instructorPairs.map(p => {
+                const route = [];
+                for (let r = 0; r < TOTAL_STANDS; r++) {
+                    route.push(((p.startStand - 1 + r) % TOTAL_STANDS) + 1);
+                }
+                return {
+                    ...p,
+                    isTrio: p.members.length >= 3,
+                    route
+                };
+            });
+
+            const instructorNames = instructorPairs.flatMap(p => p.members);
+
+            // 2. Rondas
+            const rounds = [];
+            for (let r = 0; r < TOTAL_STANDS; r++) {
+                const rStart = startMinutes + (r * roundDuration);
+                const rExpoEnd = rStart + expoDuration;
+                const rEnd = rExpoEnd + transDuration;
+                const expoLabel = `${formatTime(rStart)}-${formatTime(rExpoEnd)}`;
+                const transLabel = `${formatTime(rExpoEnd)}-${formatTime(rEnd)}`;
+                const isExpressActive = (rEnd > expressStartMin) && (rStart < expressEndMin);
+
+                rounds.push({
+                    number: r + 1,
+                    rStart,
+                    rExpoEnd,
+                    rEnd,
+                    expoLabel,
+                    transLabel,
+                    isExpressActive
+                });
+            }
+
+            const activeExpressRounds = rounds.filter(r => r.isExpressActive);
+            const firstExpressRound = activeExpressRounds[0] || null;
+            const lastExpressRound = activeExpressRounds[activeExpressRounds.length - 1] || null;
+
+            // 3. Grupos de aprendices y acople Express
+            const numApprenticeGroups = TOTAL_STANDS;
+            const occupiedInRound1 = new Set(instructorPairs.map(p => p.startStand));
+            const freeStandsRound1 = [];
+            for (let s = 1; s <= TOTAL_STANDS; s++) {
+                if (!occupiedInRound1.has(s)) freeStandsRound1.push(s);
+            }
+
+            const apprenticeGroups = [];
+            for (let g = 0; g < numApprenticeGroups; g++) {
+                const startStand = g < freeStandsRound1.length
+                    ? freeStandsRound1[g]
+                    : ((g + 7) % TOTAL_STANDS) + 1;
+
+                const route = [];
+                for (let r = 0; r < TOTAL_STANDS; r++) {
+                    route.push(((startStand - 1 + r) % TOTAL_STANDS) + 1);
+                }
+
+                apprenticeGroups.push({
+                    id: g + 1,
+                    label: `Grupo ${String.fromCharCode(65 + g)}`,
+                    startStand,
+                    route,
+                    baseMembers: [],
+                    expressMembers: [],
+                    joinStand: firstExpressRound ? route[firstExpressRound.number - 1] : null,
+                    leaveStand: lastExpressRound ? route[lastExpressRound.number - 1] : null
+                });
+            }
+
+            OFFICIAL_DATA.apprentices.forEach((name, idx) => {
+                apprenticeGroups[idx % numApprenticeGroups].baseMembers.push(name);
+            });
+
+            OFFICIAL_DATA.shortGuests.forEach((name, idx) => {
+                apprenticeGroups[idx % numApprenticeGroups].expressMembers.push(name);
+            });
+
+            currentScheduleData = {
+                instructorNames,
+                apprenticeNames: OFFICIAL_DATA.apprentices,
+                shortNames: OFFICIAL_DATA.shortGuests,
+                startTimeStr: formatTime(startMinutes),
+                endTimeStr: formatTime(endMinutes),
+                expoDuration,
+                transDuration,
+                roundDuration,
+                expressStartStr: formatTime(expressStartMin),
+                expressEndStr: formatTime(expressEndMin),
+                instructorPairs,
+                apprenticeGroups,
+                rounds,
+                activeExpressRounds,
+                firstExpressRound,
+                lastExpressRound
+            };
+        }
+
+        function renderAll() {
+            const data = currentScheduleData;
+            if (!data) return;
+
+            document.getElementById('badge-instructors').textContent = `${data.instructorPairs.length} parejas`;
+            document.getElementById('badge-apprentices').textContent = `${data.apprenticeGroups.length} grupos`;
+            document.getElementById('badge-short').textContent = `${data.expressStartStr} - ${data.expressEndStr}`;
+
+            document.getElementById('total-feria-span').textContent =
+                `Feria: ${data.startTimeStr} a ${data.endTimeStr} (${data.expoDuration}m expo + ${data.transDuration}m cambio)`;
+
+            document.getElementById('kpi-inline-summary').innerHTML = `
+                Programación oficial: <strong class="text-indigo-700">${data.instructorNames.length} instructores</strong> (${data.instructorPairs.length} parejas) •
+                <strong class="text-emerald-700">${data.apprenticeNames.length} aprendices</strong> (${data.apprenticeGroups.length} grupos) •
+                <strong class="text-amber-700">${data.shortNames.length} invitados Express</strong> (${data.expressStartStr} a ${data.expressEndStr})
+            `;
+
+            document.getElementById('print-subtitle').textContent =
+                `Horario Feria: ${data.startTimeStr} a ${data.endTimeStr} (${data.expoDuration}m expo + ${data.transDuration}m cambio) | Ventana Express: ${data.expressStartStr} - ${data.expressEndStr}`;
+
+            renderInstructorPairs(data);
+            renderApprenticeGroupsWithExpress(data);
+            renderMatrices(data);
+            renderStandsDirectory(data);
+            updateSearchDatalist(data);
+            renderIndividualLookup();
+        }
+
+        function renderStandsDirectory(data) {
+            const container = document.getElementById('stands-directory-cards');
+            if (!container) return;
+
+            let html = '';
+            for (let s = 1; s <= TOTAL_STANDS; s++) {
+                const title = getStandTitle(s);
+                const pairStart = data.instructorPairs.find(p => p.startStand === s);
+                const groupStart = data.apprenticeGroups.find(g => g.startStand === s);
+
+                html += `
+                    <div class="rounded-2xl border border-slate-200 bg-slate-50/60 p-4 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="text-xs font-extrabold bg-brand-600 text-white px-2.5 py-0.5 rounded-lg">
+                                    Stand ${String(s).padStart(2, '0')}
+                                </span>
+                                <span class="text-[11px] text-slate-400 font-medium">Ubicación #${s}</span>
+                            </div>
+                            <h4 class="text-sm font-bold text-slate-900 mb-3">${title}</h4>
+                        </div>
+                        <div class="space-y-1.5 pt-2.5 border-t border-slate-200/80 text-xs">
+                            <div class="flex items-center justify-between">
+                                <span class="text-slate-500">Inicia Instructores:</span>
+                                <span class="font-bold text-indigo-700">${pairStart ? pairStart.label : '—'}</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-slate-500">Inicia Aprendices:</span>
+                                <span class="font-bold text-emerald-700">${groupStart ? groupStart.label : '—'}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+            container.innerHTML = html;
+        }
+
+        function updateSearchDatalist(data) {
+            const datalist = document.getElementById('all-participants-datalist');
+            if (!datalist) return;
+            const allNames = [...data.instructorNames, ...data.apprenticeNames, ...data.shortNames];
+            const uniqueNames = [...new Set(allNames)];
+            datalist.innerHTML = uniqueNames.map(n => `<option value="${n.replace(/"/g, '&quot;')}"></option>`).join('');
+        }
+
+        function selectParticipantName(name) {
+            const input = document.getElementById('individual-search-input');
+            if (input) {
+                input.value = name;
+                renderIndividualLookup();
+            }
+        }
+
+        function clearIndividualSearch() {
+            const input = document.getElementById('individual-search-input');
+            if (input) {
+                input.value = '';
+                renderIndividualLookup();
+                input.focus();
+            }
+        }
+
+        function renderIndividualLookup() {
+            const data = currentScheduleData;
+            const inputEl = document.getElementById('individual-search-input');
+            const quickContainer = document.getElementById('search-quick-matches');
+            const resultContainer = document.getElementById('individual-result-container');
+            const clearBtn = document.getElementById('btn-clear-search');
+            if (!data || !inputEl || !resultContainer) return;
+
+            const query = inputEl.value.trim();
+            const normQuery = query.toLowerCase();
+
+            if (clearBtn) {
+                clearBtn.classList.toggle('hidden', query.length === 0);
+            }
+
+            const directory = [];
+            data.instructorPairs.forEach(pair => {
+                pair.members.forEach(member => {
+                    directory.push({
+                        name: member,
+                        role: 'instructor',
+                        roleLabel: 'Instructor (Pareja)',
+                        badgeColor: 'bg-indigo-600 text-white',
+                        groupObj: pair
+                    });
+                });
+            });
+            data.apprenticeGroups.forEach(group => {
+                group.baseMembers.forEach(member => {
+                    directory.push({
+                        name: member,
+                        role: 'apprentice',
+                        roleLabel: 'Aprendiz (Ruta Completa)',
+                        badgeColor: 'bg-emerald-600 text-white',
+                        groupObj: group
+                    });
+                });
+                group.expressMembers.forEach(member => {
+                    directory.push({
+                        name: member,
+                        role: 'express',
+                        roleLabel: `Invitado Express (${data.expressStartStr} - ${data.expressEndStr})`,
+                        badgeColor: 'bg-amber-500 text-slate-950',
+                        groupObj: group
+                    });
+                });
+            });
+
+            if (!query) {
+                const samples = [];
+                if (data.instructorNames[0]) samples.push({ name: data.instructorNames[0], tag: 'Instructor' });
+                if (data.apprenticeNames[0]) samples.push({ name: data.apprenticeNames[0], tag: 'Aprendiz' });
+                if (data.shortNames[0]) samples.push({ name: data.shortNames[0], tag: 'Express' });
+
+                quickContainer.innerHTML = `<span class="text-xs text-slate-400 self-center mr-1">Ejemplos de consulta:</span>` +
+                    samples.map(s => `
+                        <button onclick="selectParticipantName('${s.name.replace(/'/g, "\\'")}')"
+                            class="text-xs bg-slate-100 hover:bg-brand-50 hover:text-brand-700 text-slate-700 px-3 py-1 rounded-full border border-slate-200 transition cursor-pointer">
+                            ${s.name} <span class="text-[10px] opacity-70">(${s.tag})</span>
+                        </button>
+                    `).join('');
+
+                resultContainer.innerHTML = `
+                    <div class="border-2 border-dashed border-slate-200 rounded-2xl p-8 text-center text-slate-400">
+                        <svg class="w-10 h-10 mx-auto mb-2 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                        <p class="text-sm font-medium text-slate-500">Ingresa tu nombre o apellido arriba para visualizar tu hoja de ruta personalizada.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const matches = directory.filter(item => item.name.toLowerCase().includes(normQuery));
+            const exactMatch = matches.find(item => item.name.toLowerCase() === normQuery);
+            const selected = exactMatch || (matches.length === 1 ? matches[0] : null);
+
+            if (matches.length > 1) {
+                quickContainer.innerHTML = matches.slice(0, 10).map(m => `
+                    <button onclick="selectParticipantName('${m.name.replace(/'/g, "\\'")}')"
+                        class="text-xs ${selected && selected.name === m.name ? 'bg-brand-600 text-white border-brand-600' : 'bg-slate-100 hover:bg-brand-50 text-slate-800 border-slate-200'} px-3 py-1 rounded-full border font-medium transition cursor-pointer">
+                        ${m.name}
+                    </button>
+                `).join('');
+            } else {
+                quickContainer.innerHTML = '';
+            }
+
+            if (matches.length === 0) {
+                resultContainer.innerHTML = `
+                    <div class="bg-rose-50 border border-rose-200 rounded-2xl p-6 text-center">
+                        <p class="text-sm font-bold text-rose-900">No se encontró ningún participante con "${query}"</p>
+                        <p class="text-xs text-rose-700 mt-1">Intenta buscar solo por un nombre o un apellido.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            if (!selected) {
+                resultContainer.innerHTML = `
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 text-center">
+                        <p class="text-sm font-semibold text-slate-700">Se encontraron <strong>${matches.length} coincidencias</strong>. Haz clic en tu nombre arriba para ver tu recorrido completo.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const g = selected.groupObj;
+            let companionsHTML = '';
+            let startInfo = '';
+            let roundsToRender = [];
+
+            if (selected.role === 'instructor') {
+                const others = g.members.filter(m => m !== selected.name);
+                companionsHTML = others.length > 0 ? others.join(', ') : 'Sin compañero asignado';
+                startInfo = `${getStandTitle(g.startStand)} (Ronda 1 • ${data.rounds[0].expoLabel})`;
+                roundsToRender = data.rounds.map((r, idx) => ({
+                    round: r,
+                    stand: g.route[idx],
+                    note: 'Exposición en stand'
+                }));
+            } else if (selected.role === 'apprentice') {
+                const others = g.baseMembers.filter(m => m !== selected.name);
+                companionsHTML = others.length > 0 ? others.join(', ') : 'Grupo individual';
+                startInfo = `${getStandTitle(g.startStand)} (Ronda 1 • ${data.rounds[0].expoLabel})`;
+                roundsToRender = data.rounds.map((r, idx) => {
+                    const hasExp = r.isExpressActive && g.expressMembers.length > 0;
+                    return {
+                        round: r,
+                        stand: g.route[idx],
+                        note: hasExp ? `+ ${g.expressMembers.length} invitado(s) Express acoplados` : 'Recorrido grupo base',
+                        isExpress: hasExp
+                    };
+                });
+            } else if (selected.role === 'express') {
+                const groupPeers = [...g.baseMembers, ...g.expressMembers.filter(m => m !== selected.name)];
+                companionsHTML = groupPeers.join(', ');
+                startInfo = data.firstExpressRound
+                    ? `${getStandTitle(g.joinStand)} (Ronda ${data.firstExpressRound.number} • ${data.expressStartStr})`
+                    : 'Fuera de horario de feria';
+                roundsToRender = data.activeExpressRounds.map(r => ({
+                    round: r,
+                    stand: g.route[r.number - 1],
+                    note: `Acoplado con ${g.label}`,
+                    isExpress: true
+                }));
+            }
+
+            const stepsGridHTML = roundsToRender.map(step => `
+                <div class="relative flex items-center justify-between gap-2 p-3.5 rounded-xl border ${step.isExpress ? 'border-amber-300 bg-amber-50/70' : 'border-slate-200 bg-slate-50/60'}">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-8 h-8 rounded-xl ${step.isExpress ? 'bg-amber-500 text-white' : 'bg-slate-900 text-white'} font-bold text-xs flex items-center justify-center shrink-0">
+                            R${step.round.number}
+                        </div>
+                        <div class="min-w-0">
+                            <div class="text-xs font-bold text-slate-900">${step.round.expoLabel} <span class="text-blue-600 font-semibold">(${step.round.transLabel})</span></div>
+                            <div class="text-[11px] text-slate-500 truncate">${step.note}</div>
+                        </div>
+                    </div>
+                    <div class="text-right shrink-0 max-w-[48%]">
+                        <span class="inline-block text-xs sm:text-sm font-extrabold ${selected.role === 'instructor' ? 'text-indigo-700 bg-indigo-100' : (step.isExpress ? 'text-amber-950 bg-amber-200' : 'text-emerald-800 bg-emerald-100')} px-2.5 py-1 rounded-xl truncate max-w-full" title="${getStandTitle(step.stand)}">
+                            ${getStandTitle(step.stand)}
+                        </span>
+                    </div>
+                </div>
+            `).join('');
+
+            resultContainer.innerHTML = `
+                <div class="border border-slate-200 rounded-2xl overflow-hidden shadow-sm bg-white">
+                    <div class="bg-gradient-to-r from-slate-900 to-slate-800 text-white p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full ${selected.badgeColor} mb-2">
+                                ${selected.roleLabel}
+                            </span>
+                            <h3 class="text-xl sm:text-2xl font-bold">${selected.name}</h3>
+                            <p class="text-xs text-slate-300 mt-1">
+                                Asignación: <strong class="text-white">${g.label}</strong> • Punto de inicio: <strong class="text-emerald-300">${startInfo}</strong>
+                            </p>
+                        </div>
+                        <button onclick="window.print()" class="no-print self-start sm:self-center inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/20 px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+                            </svg>
+                            Imprimir Hoja
+                        </button>
+                    </div>
+
+                    <div class="bg-slate-50 px-5 py-3.5 border-b border-slate-200 text-xs">
+                        <span class="font-bold text-slate-700">${selected.role === 'instructor' ? 'Compañero(a) de pareja:' : 'Integrantes del grupo:'}</span>
+                        <span class="text-slate-600 ml-1">${companionsHTML}</span>
+                    </div>
+
+                    <div class="p-5 sm:p-6">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">
+                                Orden Exacto de Stands (${roundsToRender.length} ${roundsToRender.length === 1 ? 'ronda' : 'rondas'})
+                            </h4>
+                            <span class="text-[11px] text-slate-500">Negro: Exposición • <span class="text-blue-600 font-semibold">Azul: Cambio de stand</span></span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            ${stepsGridHTML}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderInstructorPairs(data) {
+            document.getElementById('instructors-subtitle').textContent =
+                `${data.instructorPairs.length} parejas conformadas (${data.instructorNames.length} instructores). Rotan +1 stand cada ${data.roundDuration} minutos.`;
+
+            let html = '';
+            data.instructorPairs.forEach(p => {
+                const membersHTML = p.members.map(m => `
+                    <li class="flex items-center gap-2 text-xs font-medium text-slate-800 bg-white/70 px-2.5 py-1.5 rounded-lg border border-slate-200/60">
+                        <span class="w-1.5 h-1.5 rounded-full bg-indigo-500 shrink-0"></span>
+                        <span class="truncate">${m}</span>
+                    </li>
+                `).join('');
+
+                html += `
+                    <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/50 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-2.5 pb-2 border-b border-slate-200/80">
+                                <span class="font-bold text-indigo-950 text-sm shrink-0">${p.label}</span>
+                                <span class="text-[11px] font-bold bg-indigo-600 text-white px-2.5 py-0.5 rounded-lg truncate" title="${getStandTitle(p.startStand)}">
+                                    Inicia: ${getStandTitle(p.startStand)}
+                                </span>
+                            </div>
+                            <ul class="space-y-1.5 mb-3">
+                                ${membersHTML}
+                            </ul>
+                        </div>
+                        <div class="text-[11px] text-slate-500 pt-2 border-t border-slate-200/60 truncate" title="${getStandTitle(p.route[0])} → ... → ${getStandTitle(p.route[13])}">
+                            Ruta: ${getStandTitle(p.route[0])} → ... → ${getStandTitle(p.route[13])}
+                        </div>
+                    </div>
+                `;
+            });
+            document.getElementById('instructor-pairs-cards').innerHTML = html;
+        }
+
+        function renderApprenticeGroupsWithExpress(data) {
+            const rStartNum = data.firstExpressRound.number;
+            const rEndNum = data.lastExpressRound.number;
+
+            document.getElementById('express-banner-title').textContent =
+                `Integración Temporal de Invitados Express (${data.expressStartStr} a ${data.expressEndStr})`;
+            document.getElementById('express-rounds-pill').textContent =
+                `Acoplados en Rondas ${rStartNum} a ${rEndNum} (${data.activeExpressRounds.length} rondas)`;
+            document.getElementById('express-banner-desc').textContent =
+                `Los ${data.shortNames.length} invitados Express se distribuyeron equitativamente en los ${data.apprenticeGroups.length} grupos. Deben llegar al Stand de Encuentro a las ${data.expressStartStr} y se retiran al finalizar la Ronda ${rEndNum} (${data.expressEndStr}).`;
+
+            document.getElementById('apprentices-subtitle').textContent =
+                `${data.apprenticeGroups.length} grupos activos • ${data.apprenticeNames.length} aprendices de ruta completa + ${data.shortNames.length} invitados Express.`;
+
+            let html = '';
+            data.apprenticeGroups.forEach(g => {
+                const hasExpress = g.expressMembers.length > 0;
+                const totalPeak = g.baseMembers.length + g.expressMembers.length;
+
+                const baseListHTML = g.baseMembers.map(name => `
+                    <span class="inline-flex items-center gap-1 text-xs bg-white border border-slate-200 text-slate-800 px-2.5 py-1 rounded-lg font-medium">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>${name}
+                    </span>
+                `).join('');
+
+                const expressListHTML = hasExpress ? g.expressMembers.map(name => `
+                    <span class="inline-flex items-center gap-1 text-xs bg-amber-100/90 border border-amber-300 text-amber-950 px-2.5 py-1 rounded-lg font-semibold">
+                        <span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span>${name}
+                    </span>
+                `).join('') : '';
+
+                html += `
+                    <div class="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden flex flex-col justify-between">
+                        <div>
+                            <div class="bg-slate-900 text-white px-4 py-3 flex items-center justify-between gap-2">
+                                <div class="min-w-0">
+                                    <span class="font-bold text-base">${g.label}</span>
+                                    <span class="text-xs text-slate-300 ml-1.5">(${g.baseMembers.length} base${hasExpress ? ` + ${g.expressMembers.length} Exp` : ''})</span>
+                                </div>
+                                <span class="text-[11px] font-bold bg-emerald-500 text-slate-950 px-2.5 py-1 rounded-lg truncate max-w-[52%]" title="${getStandTitle(g.startStand)}">
+                                    Inicia: ${getStandTitle(g.startStand)}
+                                </span>
+                            </div>
+
+                            ${hasExpress ? `
+                                <div class="bg-amber-50 border-b border-amber-200 px-4 py-2.5 grid grid-cols-2 gap-2 text-xs">
+                                    <div class="min-w-0">
+                                        <span class="text-amber-800 font-semibold block">📍 Encuentro ${data.expressStartStr}:</span>
+                                        <span class="font-bold text-amber-950 text-xs block truncate" title="${getStandTitle(g.joinStand)} (Ronda ${rStartNum})">${getStandTitle(g.joinStand)} (R${rStartNum})</span>
+                                    </div>
+                                    <div class="text-right min-w-0">
+                                        <span class="text-amber-800 font-semibold block">🚪 Salida ${data.expressEndStr}:</span>
+                                        <span class="font-bold text-amber-950 text-xs block truncate" title="${getStandTitle(g.leaveStand)} (Ronda ${rEndNum})">${getStandTitle(g.leaveStand)} (R${rEndNum})</span>
+                                    </div>
+                                </div>
+                            ` : ''}
+
+                            <div class="p-4 space-y-3">
+                                <div>
+                                    <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 mb-2">
+                                        Aprendices Ruta Completa (${g.baseMembers.length})
+                                    </div>
+                                    <div class="flex flex-wrap gap-1.5">
+                                        ${baseListHTML}
+                                    </div>
+                                </div>
+
+                                ${hasExpress ? `
+                                    <div class="pt-3 border-t border-dashed border-amber-300">
+                                        <div class="text-[11px] font-bold uppercase tracking-wider text-amber-800 mb-2 flex items-center justify-between">
+                                            <span>⚡ Se unen de ${data.expressStartStr} a ${data.expressEndStr}</span>
+                                            <span class="bg-amber-200 text-amber-950 px-1.5 py-0.5 rounded">+${g.expressMembers.length}</span>
+                                        </div>
+                                        <div class="flex flex-wrap gap-1.5">
+                                            ${expressListHTML}
+                                        </div>
+                                    </div>
+                                ` : ''}
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-50 px-4 py-2.5 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                            <span>Aforo normal: <strong>${g.baseMembers.length} pers.</strong></span>
+                            <span>Aforo pico (${data.expressStartStr}-${data.expressEndStr}): <strong class="text-slate-800">${totalPeak} pers.</strong></span>
+                        </div>
+                    </div>
+                `;
+            });
+            document.getElementById('apprentice-groups-cards').innerHTML = html;
+        }
+
+        function renderMatrices(data) {
+            // 1. Matriz de Grupos de Aprendices
+            let appTableHTML = `
+                <thead class="bg-slate-900 text-white">
+                    <tr>
+                        <th class="px-3 py-3 font-semibold text-center sticky left-0 bg-slate-900 z-10 w-12">Ronda</th>
+                        <th class="px-3 py-3 font-semibold text-center sticky left-12 bg-slate-900 z-10 whitespace-nowrap border-r border-slate-700">
+                            <div>Horario</div>
+                            <div class="text-[10px] font-normal text-blue-300">Expo / Cambio</div>
+                        </th>
+                        <th class="px-3 py-3 font-semibold text-center whitespace-nowrap">Estado Express</th>
+                        ${data.apprenticeGroups.map(g => `
+                            <th class="px-3 py-3 font-semibold text-center whitespace-nowrap">
+                                <div>${g.label}</div>
+                                <div class="text-[10px] font-normal text-slate-300">${g.baseMembers.length} base (+${g.expressMembers.length} Exp)</div>
+                            </th>
+                        `).join('')}
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 bg-white">
+            `;
+
+            data.rounds.forEach((round, rIdx) => {
+                const isExp = round.isExpressActive;
+                const rowBg = isExp ? 'bg-amber-50/70 hover:bg-amber-100/60' : 'hover:bg-slate-50';
+                const stickyBg = isExp ? 'bg-amber-100/90' : 'bg-white';
+
+                appTableHTML += `
+                    <tr class="${rowBg}">
+                        <td class="px-3 py-2 font-bold text-center text-slate-900 sticky left-0 ${stickyBg} border-r border-slate-200">
+                            ${round.number}
+                        </td>
+                        <td class="px-3 py-2 text-center whitespace-nowrap sticky left-12 ${stickyBg} border-r border-slate-200 leading-tight">
+                            <div class="font-bold text-slate-900 text-xs">${round.expoLabel}</div>
+                            <div class="font-semibold text-blue-600 text-[11px]">${round.transLabel}</div>
+                        </td>
+                        <td class="px-3 py-2 text-center whitespace-nowrap">
+                            ${isExp
+                                ? `<span class="inline-block bg-amber-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">⚡ CON EXPRESS</span>`
+                                : `<span class="text-[11px] text-slate-400">Solo base</span>`
+                            }
+                        </td>
+                        ${data.apprenticeGroups.map(g => {
+                            const standNum = g.route[rIdx];
+                            const hasExpInGroup = isExp && g.expressMembers.length > 0;
+                            const totalInCell = g.baseMembers.length + (hasExpInGroup ? g.expressMembers.length : 0);
+                            return `
+                                <td class="px-3 py-2 text-center whitespace-nowrap">
+                                    <div class="font-bold ${isExp ? 'text-amber-950' : 'text-emerald-950'}" title="${getStandTitle(standNum)}">${getStandTitle(standNum)}</div>
+                                    ${hasExpInGroup
+                                        ? `<div class="text-[10px] font-semibold text-amber-700">${totalInCell} pers. (+${g.expressMembers.length})</div>`
+                                        : `<div class="text-[10px] text-slate-400">${g.baseMembers.length} pers.</div>`
+                                    }
+                                </td>
+                            `;
+                        }).join('')}
+                    </tr>
+                `;
+            });
+            appTableHTML += `</tbody>`;
+            document.getElementById('table-apprentices').innerHTML = appTableHTML;
+
+            // 2. Matriz de Parejas de Instructores
+            let instTableHTML = `
+                <thead class="bg-slate-900 text-white">
+                    <tr>
+                        <th class="px-3 py-3 font-semibold text-center sticky left-0 bg-slate-900 z-10 w-12">Ronda</th>
+                        <th class="px-3 py-3 font-semibold text-center sticky left-12 bg-slate-900 z-10 whitespace-nowrap border-r border-slate-700">
+                            <div>Horario</div>
+                            <div class="text-[10px] font-normal text-blue-300">Expo / Cambio</div>
+                        </th>
+                        ${data.instructorPairs.map(p => `
+                            <th class="px-3 py-3 font-semibold text-center whitespace-nowrap">
+                                <div>${p.label}</div>
+                                <div class="text-[10px] font-normal text-indigo-200 max-w-[140px] truncate mx-auto">${p.members.join(' & ')}</div>
+                            </th>
+                        `).join('')}
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 bg-white">
+            `;
+
+            data.rounds.forEach((round, rIdx) => {
+                instTableHTML += `
+                    <tr class="hover:bg-slate-50">
+                        <td class="px-3 py-2 font-bold text-center text-slate-900 sticky left-0 bg-white border-r border-slate-200">
+                            ${round.number}
+                        </td>
+                        <td class="px-3 py-2 text-center whitespace-nowrap sticky left-12 bg-white border-r border-slate-200 leading-tight">
+                            <div class="font-bold text-slate-900 text-xs">${round.expoLabel}</div>
+                            <div class="font-semibold text-blue-600 text-[11px]">${round.transLabel}</div>
+                        </td>
+                        ${data.instructorPairs.map(p => `
+                            <td class="px-3 py-2 text-center font-bold text-indigo-950 bg-indigo-50/20 whitespace-nowrap" title="${getStandTitle(p.route[rIdx])}">
+                                ${getStandTitle(p.route[rIdx])}
+                            </td>
+                        `).join('')}
+                    </tr>
+                `;
+            });
+            instTableHTML += `</tbody>`;
+            document.getElementById('table-instructors').innerHTML = instTableHTML;
+
+            // 3. Matriz Por Stand (1 al 14)
+            let standsTableHTML = `
+                <thead class="bg-slate-900 text-white">
+                    <tr>
+                        <th class="px-3 py-3 font-semibold text-center sticky left-0 bg-slate-900 z-10 w-12">Ronda</th>
+                        <th class="px-3 py-3 font-semibold text-center sticky left-12 bg-slate-900 z-10 whitespace-nowrap border-r border-slate-700">
+                            <div>Horario</div>
+                            <div class="text-[10px] font-normal text-blue-300">Expo / Cambio</div>
+                        </th>
+                        ${Array.from({ length: TOTAL_STANDS }, (_, s) => `
+                            <th class="px-3 py-3 font-semibold text-center whitespace-nowrap">
+                                <div>Stand ${s + 1}</div>
+                                <div class="text-[10px] font-normal text-brand-200 max-w-[130px] truncate mx-auto">${getStandShortName(s + 1)}</div>
+                            </th>
+                        `).join('')}
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 bg-white">
+            `;
+
+            data.rounds.forEach((round, rIdx) => {
+                const isExp = round.isExpressActive;
+                const stickyBg = isExp ? 'bg-amber-100/90' : 'bg-white';
+                standsTableHTML += `
+                    <tr class="${isExp ? 'bg-amber-50/50' : 'hover:bg-slate-50'}">
+                        <td class="px-3 py-2 font-bold text-center text-slate-900 sticky left-0 ${stickyBg} border-r border-slate-200">
+                            ${round.number}
+                        </td>
+                        <td class="px-3 py-2 text-center whitespace-nowrap sticky left-12 ${stickyBg} border-r border-slate-200 leading-tight">
+                            <div class="font-bold text-slate-900 text-xs">${round.expoLabel}</div>
+                            <div class="font-semibold text-blue-600 text-[11px]">${round.transLabel}</div>
+                        </td>
+                        ${Array.from({ length: TOTAL_STANDS }, (_, sIdx) => {
+                            const standNum = sIdx + 1;
+                            const pairHere = data.instructorPairs.find(p => p.route[rIdx] === standNum);
+                            const groupHere = data.apprenticeGroups.find(g => g.route[rIdx] === standNum);
+
+                            let cellContent = `<span class="text-slate-300 text-[11px]">Libre</span>`;
+                            if (pairHere && groupHere) {
+                                cellContent = `
+                                    <div class="text-[11px] font-bold text-indigo-800">${pairHere.label}</div>
+                                    <div class="text-[11px] font-bold text-emerald-700">${groupHere.label}${isExp ? ' +Exp' : ''}</div>
+                                `;
+                            } else if (pairHere) {
+                                cellContent = `<span class="inline-block bg-indigo-100 text-indigo-900 font-bold text-[11px] px-2 py-0.5 rounded">${pairHere.label}</span>`;
+                            } else if (groupHere) {
+                                cellContent = `<span class="inline-block ${isExp ? 'bg-amber-200 text-amber-950' : 'bg-emerald-100 text-emerald-900'} font-bold text-[11px] px-2 py-0.5 rounded">${groupHere.label}${isExp ? ' +Exp' : ''}</span>`;
+                            }
+
+                            return `<td class="px-2.5 py-2 text-center whitespace-nowrap border-r border-slate-100">${cellContent}</td>`;
+                        }).join('')}
+                    </tr>
+                `;
+            });
+            standsTableHTML += `</tbody>`;
+            document.getElementById('table-stands').innerHTML = standsTableHTML;
+        }
+
+        window.onload = function () {
+            loadSavedStandNames();
+            buildOfficialSchedule();
+            renderAll();
+        };
+    </script>
+</body>
+</html>
